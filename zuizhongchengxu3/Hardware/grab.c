@@ -1,0 +1,134 @@
+#include"grab.h"
+uint16_t SERVO_ANGLE=500;
+uint16_t SERV1_ANGLE=500;  
+uint16_t SERV2_ANGLE=500;  
+uint16_t SERV3_ANGLE=700;
+uint16_t SERV4_ANGLE=500;
+
+
+
+void SERVO0_ADD(void){
+
+			if(SERVO_ANGLE+ SERVO_STEP2<=SERVO_MAX2){
+			SERVO_ANGLE+=SERVO_STEP2;
+		__HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,SERVO_ANGLE);}
+			
+			
+}
+
+void SERVO0_MINUS(void){
+
+			if(SERVO_ANGLE- SERVO_STEP2>=SERVO_MIN){
+				SERVO_ANGLE-=SERVO_STEP2;
+			__HAL_TIM_SET_COMPARE(&htim3,TIM_CHANNEL_1,SERVO_ANGLE);}
+			
+			
+}
+
+void SERVO1_ADD(void){
+
+			if(SERV1_ANGLE+ SERVO_STEP3<=SERVO_MAX1){
+			SERV1_ANGLE+=SERVO_STEP3;
+			__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_2,SERV1_ANGLE);}
+			
+
+
+}
+void SERVO1_MINUS(void){
+
+			if(SERV1_ANGLE-SERVO_STEP3>= SERVO_MIN){
+				SERV1_ANGLE-=SERVO_STEP3;
+				__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_2,SERV1_ANGLE);}
+			
+}
+void SERVO2_ADD(void){
+
+			if(SERV2_ANGLE+ SERVO_STEP3<=SERVO_MAX1){
+				SERV2_ANGLE+=SERVO_STEP3;
+				__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_3,SERV2_ANGLE);}
+
+
+
+}
+
+void SERVO2_MINUS(void){
+
+			if(SERV2_ANGLE-SERVO_STEP3>= SERVO_MIN){
+				SERV2_ANGLE-=SERVO_STEP3;
+				__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_3,SERV2_ANGLE);}
+
+		}
+
+void SERVO3_ADD(void){
+
+			if(SERV3_ANGLE+ SERVO_STEP3<=1700){
+			SERV3_ANGLE+=SERVO_STEP3;
+			__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_4,SERV3_ANGLE);
+			
+			
+			}
+}	
+		
+void SERVO3_MINUS(void){
+
+			if(SERV3_ANGLE- SERVO_STEP3>=600){
+			SERV3_ANGLE-=SERVO_STEP3;
+			__HAL_TIM_SET_COMPARE(
+				
+				
+				&htim1,TIM_CHANNEL_4,SERV3_ANGLE);
+			
+			
+			}
+
+ 
+
+
+
+}
+/*
+下面是增加的垃圾车舵机开关
+
+
+*/
+void SERVO4_ADD(void){
+		
+		
+		__HAL_TIM_SetCompare(&htim3,TIM_CHANNEL_2,1500);
+	
+		}
+
+void SERVO4_MINUS(void){
+
+	__HAL_TIM_SetCompare(&htim3,TIM_CHANNEL_2,500);
+
+}
+void SERVO4_KAZHU(void){
+
+__HAL_TIM_SetCompare(&htim3,TIM_CHANNEL_2,600);
+
+
+
+}
+
+		
+		
+		
+
+
+
+
+
+
+
+
+
+		
+		
+		
+		
+		
+		
+		
+		
+		
